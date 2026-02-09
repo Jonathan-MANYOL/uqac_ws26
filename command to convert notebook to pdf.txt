@@ -1,0 +1,28 @@
+This is for mac user using Cursor maybe even VsCode
+
+- Option 1: Install LaTeX (Recommended for PDF Export, But large package, several gigabytes)
+
+    Command: jupyter nbconvert --to pdf autotraining_1_Perceptron.ipynb
+
+    ---> Need the installation of LaTex : brew install --cask mactex 
+    ---> After installation, restart your terminal application (and Cursor/VS Code) so that the new software is added to your system's PATH.
+
+    Uninstallation of mactex: 
+        1- Basic uninstallation: brew uninstall --cask mactex
+        2- Complete Cleanup (Recommended): brew uninstall --cask --zap mactex
+        3- Manual Cleanup (If Necessary)
+            If you previously installed MacTeX or if Homebrew fails to remove everything, you may need to manually delete the following directories: 
+            - Main Distribution: /usr/local/texlive/ (e.g., /usr/local/texlive/2026).
+            - GUI Applications: /Applications/TeX/.
+            - User Data: ~/Library/texlive/.
+            - System Links: /Library/TeX/. 
+        4- Post-Uninstall Housekeeping
+            To ensure your Homebrew environment is clean of any leftover files or unused dependencies:
+            Commands: 
+                - brew autoremove
+                - brew cleanup
+
+
+- Option 2: Use the webpdf method (No LaTeX Required, but render badly math expression wrote in markdown cells) : 
+
+jupyter nbconvert --to webpdf --allow-chromium-download FILENAME.ipynb

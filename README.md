@@ -24,3 +24,17 @@ python -m ipykernel install --user --name uqac-W26 --display-name "UQAC W26 (.ve
 - notebooks/: labs and experiments per course
 - src/: reusable Python modules
 - data/: local datasets (not tracked)
+
+## Keep the environment reproducible during the semester
+Whenever you install something new:
+```bash
+pip freeze > requirements.txt
+git add requirements.txt
+git commit -m "Update requirements for lab X"
+git push
+```
+
+## One tiny note about `.python-version`
+
+✅ Tracked for the repo to “auto-select” Python via pyenv when you cd into the folder (very convenient).
+So: keep it committed.

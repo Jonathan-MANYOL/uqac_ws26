@@ -16,3 +16,7 @@ __pycache__/
 # Data (keep only README)
 data/*
 !data/README.md
+
+# Personal files
+MANYOL
+MANYOL.zip
